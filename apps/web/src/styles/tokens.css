@@ -1,0 +1,43 @@
+:root {
+  /* Dual-zone palette: Warm Plaster + Obsidian Charcoal + Zcash Amber Gold */
+  --plaster-bg: #f4f1ea;
+  --plaster-elevated: #faf8f3;
+  --plaster-inset: #eae5d9;
+  --plaster-border: #d6cfc0;
+  --plaster-border-strong: #b9b09e;
+
+  --ink-primary: #141518;
+  --ink-secondary: #484640;
+  --ink-muted: #6c675e;
+
+  --obsidian-bg: #111214;
+  --obsidian-panel: #17191d;
+  --obsidian-card: #1e2127;
+  --obsidian-border: #2c3038;
+  --obsidian-border-strong: #414754;
+  --obsidian-text: #f3efe7;
+  --obsidian-muted: #a6a197;
+
+  --zcash-amber: #e0a21b;
+  --zcash-amber-bright: #f4ba36;
+  --zcash-amber-deep: #9c6a04;
+  --zcash-amber-soft: rgba(224, 162, 27, 0.14);
+
+  --jade: #1a7a53;
+  --jade-bright: #34b882;
+  --jade-soft: rgba(26, 122, 83, 0.14);
+
+  --crimson: #c0302b;
+  --crimson-bright: #eb5b55;
+  --crimson-soft: rgba(192, 48, 43, 0.15);
+
+  --font-sans: 'Segoe UI Variable', 'SF Pro Display', -apple-system, BlinkMacSystemFont,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Cascadia Code', 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Consolas,
+    monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --max-width: 1240px;
+}

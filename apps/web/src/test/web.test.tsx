@@ -1,0 +1,438 @@
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { verifyCheckoutOrder } from '@zeckout/sdk';
+import { App } from '../App.js';
+import { CheckoutWidget } from '../components/CheckoutWidget.js';
+import { WatcherOffLab } from '../components/WatcherOffLab.js';
+import {
+  applyTamperScenario,
+  BSC_TESTNET_CHAIN_ID,
+  buildOrderBundle,
+  DAY1_NU8_FAUCET_TXID,
+  STORE_PRODUCTS,
+  ZECKOUT_ORDERS_TESTNET,
+} from '../data/catalog.js';
+import { registerZeckoutCheckoutElement } from '../element/ZeckoutCheckoutElement.js';
+
+(globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+let mountedRoot: Root | null = null;
+let mountedContainer: HTMLDivElement | null = null;
+
+function mount(element: React.ReactElement): HTMLDivElement {
+  mountedContainer = document.createElement('div');
+  document.body.appendChild(mountedContainer);
+  mountedRoot = createRoot(mountedContainer);
+  act(() => {
+    mountedRoot!.render(element);
+  });
+  return mountedContainer;
+}
+
+async function flushEffects(ticks = 6): Promise<void> {
+  for (let i = 0; i < ticks; i++) {
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    });
+  }
+}
+
+afterEach(() => {
+  if (mountedRoot) {
+    act(() => {
+      mountedRoot!.unmount();
+    });
+    mountedRoot = null;
+  }
+  if (mountedContainer) {
+    mountedContainer.remove();
+    mountedContainer = null;
+  }
+  document.body.innerHTML = '';
+});
+
+describe('Zeckout Web — Real @zeckout/sdk A3 Gate & Storefront Catalog', () => {
+  it('verifies all 3 BSC catalog products (BEP-20, Native BNB, ERC-721 #0) cleanly via @zeckout/sdk', async () => {
+    const fixedNow = 1_799_990_000;
+    expect(STORE_PRODUCTS).toHaveLength(3);
+
+    for (const product of STORE_PRODUCTS) {
+      const bundle = buildOrderBundle(product, { nowSeconds: fixedNow });
+      const res = await verifyCheckoutOrder({
+        payload: bundle.payload,
+        onChain: bundle.onChain,
+        expectedChainId: BSC_TESTNET_CHAIN_ID,
+        expectedContractAddress: ZECKOUT_ORDERS_TESTNET,
+        expectedZcashNetwork: 'testnet',
+        nowSeconds: fixedNow,
+        bscOpenFinalized: true,
+        relayHealth: bundle.relayHealth,
+        uivkDeriver: bundle.uivkDeriver,
+      });
+      expect(res.ok).toBe(true);
+      expect(res.payEnabled).toBe(true);
+      expect(res.errors).toEqual([]);
+      expect(res.computedCommitment).toBe(bundle.onChain.receiverCommitment);
+    }
+
+    // Confirm ERC-721 tokenId == 0 coverage
+    const nft = STORE_PRODUCTS.find((p) => p.assetKind === 'Erc721');
+    expect(nft?.amountOrTokenId).toBe(0n);
+  });
+
+  it('hard-locks Pay and ZIP 321 when lying merchant tampers UIVK, commitment, mask M, UA, or relay lag', async () => {
+    const fixedNow = 1_799_990_000;
+    const base = buildOrderBundle(STORE_PRODUCTS[0]!, { nowSeconds: fixedNow });
+
+    const expectedByScenario = [
+      ['tamper-uivk', 'UIVK_RECEIVER_MISMATCH'],
+      ['tamper-commitment', 'COMMITMENT_MISMATCH'],
+      ['tamper-mask', 'MASKED_AMOUNT_MISMATCH'],
+      ['multi-receiver-ua', 'UA_NOT_ORCHARD_ONLY'],
+      ['stale-relay', 'RELAY_LAGGING'],
+    ] as const;
+
+    for (const [scenario, expectedCode] of expectedByScenario) {
+      const tampered = applyTamperScenario(base, scenario);
+      const res = await verifyCheckoutOrder({
+        payload: tampered.payload,
+        onChain: tampered.onChain,
+        expectedChainId: BSC_TESTNET_CHAIN_ID,
+        expectedContractAddress: ZECKOUT_ORDERS_TESTNET,
+        expectedZcashNetwork: 'testnet',
+        nowSeconds: fixedNow,
+        bscOpenFinalized: true,
+        relayHealth: tampered.relayHealth,
+        uivkDeriver: tampered.uivkDeriver,
+      });
+      expect(res.payEnabled).toBe(false);
+      expect(res.errors.some((e) => e.code === expectedCode)).toBe(true);
+    }
+  });
+
+  it('CheckoutWidget disables Pay with NoirWallet & hides ZIP 321 immediately when Simulate Lying Merchant is clicked', async () => {
+    const container = mount(<CheckoutWidget productId="bep20-quota" nowSeconds={1_799_990_000} />);
+    await flushEffects();
+
+    const payBtn = container.querySelector('[data-testid="pay-noirwallet-btn"]') as HTMLButtonElement;
+    expect(payBtn).toBeTruthy();
+    expect(payBtn.disabled).toBe(false);
+    expect(container.querySelector('[data-testid="zip321-uri"]')?.textContent).toMatch(/^zcash:utest1/);
+
+    // Trigger one-click lying merchant UIVK tamper
+    const tamperBtn = container.querySelector('[data-testid="tamper-tamper-uivk"]') as HTMLButtonElement;
+    act(() => {
+      tamperBtn.click();
+    });
+    await flushEffects();
+
+    expect(payBtn.disabled).toBe(true);
+    expect(container.querySelector('[data-testid="a3-status-badge"]')?.textContent).toContain('Hard-Locked');
+    const alertText = container.querySelector('[data-testid="a3-lock-alert"]')?.textContent ?? '';
+    expect(alertText).toContain('UIVK_RECEIVER_MISMATCH');
+    expect(alertText).toContain('COMMITMENT_MISMATCH');
+    expect(container.querySelector('[data-testid="zip321-panel"]')).toBeNull();
+  });
+
+  it('enforces NoirWallet network check and completes shielded payment on matching zcash:testnet', async () => {
+    const container = mount(<CheckoutWidget productId="bep20-quota" nowSeconds={1_799_990_000} />);
+    await flushEffects();
+
+    // Switch NoirWallet to mainnet -> must reject testnet order
+    const mainnetToggle = container.querySelector('[data-testid="wallet-net-mainnet"]') as HTMLButtonElement;
+    act(() => {
+      mainnetToggle.click();
+    });
+    const payBtn = container.querySelector('[data-testid="pay-noirwallet-btn"]') as HTMLButtonElement;
+    act(() => {
+      payBtn.click();
+    });
+    await flushEffects();
+
+    expect(container.querySelector('[data-testid="payment-error"]')?.textContent).toMatch(/network/i);
+    expect(container.querySelector('[data-testid="payment-receipt"]')).toBeNull();
+
+    // Switch back to zcash:testnet -> succeeds via NoirZcashWalletAdapter
+    const testnetToggle = container.querySelector('[data-testid="wallet-net-testnet"]') as HTMLButtonElement;
+    act(() => {
+      testnetToggle.click();
+    });
+    act(() => {
+      payBtn.click();
+    });
+    await flushEffects();
+
+    const receiptText = container.querySelector('[data-testid="payment-receipt"]')?.textContent ?? '';
+    expect(receiptText).toContain('SIMULATED DEMO RECEIPT');
+    expect(receiptText).toContain('shielded');
+    expect(receiptText).toContain('0.125 TAZ');
+    expect(receiptText).toContain(DAY1_NU8_FAUCET_TXID);
+  });
+
+  it('ZK-RT-03: CheckoutWidget re-reads live wall clock on Pay click and blocks expired checkout (TM A19)', async () => {
+    let clock = 1_799_990_000;
+    const container = mount(
+      <CheckoutWidget
+        productId="bep20-quota"
+        nowProvider={() => clock}
+        deadlineOffsetSeconds={1200}
+      />,
+    );
+    await flushEffects();
+
+    const payBtn = container.querySelector('[data-testid="pay-noirwallet-btn"]') as HTMLButtonElement;
+    expect(payBtn.disabled).toBe(false);
+
+    // Advance live clock past latestSafePayTime (1200 - 600 = 600s) before clicking Pay
+    clock = 1_799_990_000 + 700;
+    act(() => {
+      payBtn.click();
+    });
+    await flushEffects();
+
+    expect(container.querySelector('[data-testid="payment-receipt"]')).toBeNull();
+    expect(container.querySelector('[data-testid="payment-error"]')?.textContent).toContain(
+      'PAST_SAFE_PAY_TIME',
+    );
+    expect(payBtn.disabled).toBe(true);
+  });
+});
+
+describe('Zeckout Web — <zeckout-checkout> Custom Element & Watcher-Off Lab', () => {
+  it('registers <zeckout-checkout> custom element with Shadow DOM and emits zeckout:locked on tamper', async () => {
+    registerZeckoutCheckoutElement();
+    expect(customElements.get('zeckout-checkout')).toBeDefined();
+
+    const events: string[] = [];
+    const el = document.createElement('zeckout-checkout');
+    el.setAttribute('product-id', 'bep20-quota');
+    el.setAttribute('tamper', 'tamper-commitment');
+    el.addEventListener('zeckout:locked', () => events.push('locked'));
+    act(() => {
+      document.body.appendChild(el);
+    });
+
+    await flushEffects(8);
+
+    expect(el.shadowRoot).toBeTruthy();
+    const shadowPayBtn = el.shadowRoot?.querySelector(
+      '[data-testid="pay-noirwallet-btn"]',
+    ) as HTMLButtonElement | null;
+    expect(shadowPayBtn).toBeTruthy();
+    expect(shadowPayBtn?.disabled).toBe(true);
+    expect(events).toContain('locked');
+  });
+
+  it('switches across all 3 settlement trust modes (PayerEnforceable, ProofOnly, OpenerTrusted)', async () => {
+    const container = mount(<CheckoutWidget productId="bep20-quota" nowSeconds={1_799_990_000} />);
+    await flushEffects();
+
+    const modeButtons = Array.from(container.querySelectorAll('.zk-mode-btn')) as HTMLButtonElement[];
+    expect(modeButtons).toHaveLength(3);
+
+    // ProofOnly
+    act(() => {
+      modeButtons[1]!.click();
+    });
+    await flushEffects();
+    expect(container.querySelector('[data-testid="trust-mode-summary"]')?.textContent).toContain(
+      'Proof-only',
+    );
+    expect((container.querySelector('[data-testid="pay-noirwallet-btn"]') as HTMLButtonElement).disabled).toBe(
+      false,
+    );
+
+    // OpenerTrusted
+    act(() => {
+      modeButtons[2]!.click();
+    });
+    await flushEffects();
+    expect(container.querySelector('[data-testid="trust-mode-summary"]')?.textContent).toContain(
+      'Opener-trusted',
+    );
+    expect((container.querySelector('[data-testid="pay-noirwallet-btn"]') as HTMLButtonElement).disabled).toBe(
+      false,
+    );
+  });
+
+  it('opens native <dialog> checkout modal for ERC-721 #0 and resets returnValue on close', async () => {
+    const container = mount(<App />);
+    await flushEffects(4);
+
+    const openBtn = container.querySelector('[data-testid="checkout-btn-erc721-access-key"]') as HTMLButtonElement;
+    expect(openBtn).toBeTruthy();
+    act(() => {
+      openBtn.click();
+    });
+    await flushEffects(4);
+
+    const dialog = container.querySelector('dialog.checkout-dialog') as HTMLDialogElement;
+    expect(dialog).toBeTruthy();
+    expect(dialog.open).toBe(true);
+    expect(dialog.querySelector('zeckout-checkout')?.getAttribute('product-id')).toBe('erc721-access-key');
+
+    const closeBtn = dialog.querySelector('button') as HTMLButtonElement;
+    act(() => {
+      closeBtn.click();
+    });
+    await flushEffects(2);
+    expect(dialog.open).toBe(false);
+    expect(dialog.returnValue).toBe('');
+  });
+
+  it('Watcher-Off Lab switches between Watcher Online and Killed, blocks seller refund(), and settles via Groth16', async () => {
+    const container = mount(<WatcherOffLab />);
+    await flushEffects(2);
+
+    // Defaults to Killed mode at Pending state
+    expect(container.querySelector('[data-testid="watcher-status-badge"]')?.textContent).toContain('KILLED');
+    expect(container.querySelector('[data-testid="lab-contract-state"]')?.textContent).toBe('Pending');
+
+    // Attempt seller refund while Pending -> reverts SettlementIsPending
+    const refundBtn = container.querySelector('[data-testid="simulate-refund-btn"]') as HTMLButtonElement;
+    act(() => {
+      refundBtn.click();
+    });
+    expect(container.querySelector('[data-testid="refund-revert-msg"]')?.textContent).toContain(
+      'SettlementIsPending',
+    );
+
+    // Advance to finalize -> Settled(PaymentProven)
+    const advanceBtn = container.querySelector('[data-testid="lab-advance-btn"]') as HTMLButtonElement;
+    act(() => {
+      advanceBtn.click();
+    });
+    expect(container.querySelector('[data-testid="lab-contract-state"]')?.textContent).toBe(
+      'Settled(PaymentProven)',
+    );
+
+    // Switch to Watcher Online -> Settled(ReceiverReleased)
+    const onlineBtn = container.querySelector('[data-testid="watcher-online-btn"]') as HTMLButtonElement;
+    act(() => {
+      onlineBtn.click();
+    });
+    expect(container.querySelector('[data-testid="lab-contract-state"]')?.textContent).toBe(
+      'Settled(ReceiverReleased)',
+    );
+    expect(container.textContent).toContain('237,811 gas');
+    expect(container.textContent).toContain('4,398 gas');
+    expect(container.textContent).toContain('48,954 gas');
+
+    // ZK-RT-08: verify corrected prove(orderId, journal, seal) signature & ProofWindowOpen error
+    const killBtn = container.querySelector('[data-testid="watcher-kill-btn"]') as HTMLButtonElement;
+    act(() => {
+      killBtn.click();
+    });
+    expect(container.textContent).toContain('ZeckoutOrders.prove(orderId, journal, seal)');
+    expect(container.textContent).toContain('Pre-NU8 Seam fixture');
+
+    const resetBtn = Array.from(container.querySelectorAll('button')).find((b) => b.textContent === 'Reset');
+    act(() => {
+      resetBtn?.click();
+    });
+    act(() => {
+      refundBtn.click();
+    });
+    expect(container.querySelector('[data-testid="refund-revert-msg"]')?.textContent).toContain(
+      'ProofWindowOpen(orderId, lastProofTime)',
+    );
+  });
+
+  it('renders full App with Privacy Inspector leak stats, visibility.json, 8-line embed snippet, and Day-1 txid', async () => {
+    const container = mount(<App />);
+    await flushEffects(4);
+
+    // Switch to Leak Data tab to assert measured Binance-Peg ZEC figures
+    const leakTab = container.querySelector('[data-testid="privacy-tab-leak"]') as HTMLButtonElement;
+    act(() => {
+      leakTab.click();
+    });
+
+    const text = container.textContent ?? '';
+    expect(text).toContain('499,999');
+    expect(text).toContain('138,408 ZEC');
+    expect(text).toContain('6,778');
+    expect(text).toContain('5,671');
+    expect(text).toContain('92 other BEP-20 tokens');
+    expect(text).toContain(DAY1_NU8_FAUCET_TXID);
+
+    const snippet = container.querySelector('[data-testid="embed-snippet"]')?.textContent ?? '';
+    expect(snippet.trim().split('\n')).toHaveLength(8);
+    expect(snippet).toContain('<zeckout-checkout');
+    expect(text).not.toContain('All Gates Green');
+    expect(text).toContain('Pre-NU8');
+  });
+});
+
+describe('Zeckout Web — Zero External CDN & Zero AI Slop Hygiene Gate', () => {
+  const webRoot = path.resolve(__dirname, '../..');
+
+  function collectFiles(dir: string, exts: string[]): string[] {
+    const out: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name === 'test') continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        out.push(...collectFiles(full, exts));
+      } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+        out.push(full);
+      }
+    }
+    return out;
+  }
+
+  it('contains zero external CDN scripts, stylesheets, or Google Fonts references', () => {
+    const files = [
+      path.join(webRoot, 'index.html'),
+      ...collectFiles(path.join(webRoot, 'src'), ['.ts', '.tsx', '.css']),
+    ];
+    const forbiddenCdn = [
+      /fonts\.googleapis\.com/i,
+      /fonts\.gstatic\.com/i,
+      /unpkg\.com/i,
+      /cdn\.jsdelivr\.net/i,
+      /cdnjs\.cloudflare\.com/i,
+      /tailwindcss\.com/i,
+      /<link[^>]+href=["']https?:/i,
+      /@import\s+url\(["']?https?:/i,
+    ];
+
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const pattern of forbiddenCdn) {
+        expect(content, `${path.basename(file)} matched forbidden CDN pattern ${pattern}`).not.toMatch(
+          pattern,
+        );
+      }
+    }
+  });
+
+  it('contains zero AI buzzword slop or AI attribution markers in UI copy', () => {
+    const files = [
+      path.join(webRoot, 'index.html'),
+      ...collectFiles(path.join(webRoot, 'src'), ['.ts', '.tsx']),
+    ];
+    const bannedPhrases = [
+      /\brevolutionary\b/i,
+      /\bseamless(?:ly)?\b/i,
+      /\bgame-?changer\b/i,
+      /\bunleash\b/i,
+      /\bempower(?:ing|s)?\b/i,
+      /\bdelve\b/i,
+      /\bcutting-edge\b/i,
+      /\bnext-generation\b/i,
+      /Co-Authored-By/i,
+      /Generated by/i,
+    ];
+
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      for (const pattern of bannedPhrases) {
+        expect(content, `${path.basename(file)} matched banned phrase ${pattern}`).not.toMatch(pattern);
+      }
+    }
+  });
+});

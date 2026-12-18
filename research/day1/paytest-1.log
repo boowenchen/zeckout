@@ -1,0 +1,4 @@
+wallet: 1 unspent notes, 12500000 zatoshi, scanned to block 4758584
+proving the payment (Halo 2)
+error: the light wallet server refused the transaction: failed to validate tx: WtxId("private"), error: transaction did not pass consensus validation: transaction uses an incorrect consensus branch id (-25)
+exit=1

@@ -1,0 +1,17 @@
+# secrets and private chain data never enter the repo
+.env
+*.env
+**/wallet*.json
+**/*ufvk*
+**/*salt*
+**/witness*.json
+**/*.receipt
+**/*.p254
+node_modules/
+target/
+out/
+cache/
+broadcast/*/31337/
+dist/
+contracts/lib/
+coverage/

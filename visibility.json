@@ -1,0 +1,126 @@
+{
+  "actors": [
+    "public",
+    "counterparty",
+    "watcher",
+    "prover",
+    "lightwalletd",
+    "auditor"
+  ],
+  "facts": [
+    {
+      "fact": "Payer's Zcash address, balance and history",
+      "visible_to": [],
+      "how": "Shielded Ironwood spend; a received note does not name its sender. Wallet, website and network logs are outside this guarantee."
+    },
+    {
+      "fact": "Opener's receiver for the order",
+      "visible_to": [
+        "counterparty",
+        "watcher",
+        "prover"
+      ],
+      "granted_to": [
+        "auditor"
+      ],
+      "how": "Only keccak256(salt32 || receiver43) is on BSC; a fresh Zcash account per order."
+    },
+    {
+      "fact": "Which Zcash transaction paid which order",
+      "visible_to": [
+        "counterparty",
+        "watcher",
+        "prover"
+      ],
+      "granted_to": [
+        "auditor"
+      ],
+      "how": "No txid on BSC; the proof hides the transaction and its block. The light wallet server can guess from txid fetches."
+    },
+    {
+      "fact": "Zcash transaction data (txid, nullifiers, note commitments, block)",
+      "visible_to": [
+        "public",
+        "counterparty",
+        "watcher",
+        "prover",
+        "lightwalletd",
+        "auditor"
+      ],
+      "how": "Public Zcash chain data, unlinked to the order."
+    },
+    {
+      "fact": "Note plaintext (value, memo, receiver)",
+      "visible_to": [
+        "counterparty",
+        "watcher",
+        "prover"
+      ],
+      "granted_to": [
+        "auditor"
+      ],
+      "how": "Encrypted note; the order's incoming viewing key decrypts it."
+    },
+    {
+      "fact": "ZEC amount, masked order",
+      "visible_to": [
+        "counterparty",
+        "watcher",
+        "prover"
+      ],
+      "granted_to": [
+        "auditor"
+      ],
+      "how": "BSC stores M = Z + R mod 2^64, R from the secret salt (Seam journal v2). Public prices or the BSC asset amount may still allow estimates."
+    },
+    {
+      "fact": "ZEC amount, plain order",
+      "visible_to": [
+        "public",
+        "counterparty",
+        "watcher",
+        "prover",
+        "auditor"
+      ],
+      "how": "Journal v1 publishes the note value; for public price lists only."
+    },
+    {
+      "fact": "paymentRef",
+      "visible_to": [
+        "public",
+        "counterparty",
+        "watcher",
+        "prover",
+        "auditor"
+      ],
+      "how": "Public on BSC; meaningless on Zcash without the decrypted memo."
+    },
+    {
+      "fact": "Order on BSC: asset, amount, opener, payee, times, settlement kind, gas payer",
+      "visible_to": [
+        "public",
+        "counterparty",
+        "watcher",
+        "prover",
+        "lightwalletd",
+        "auditor"
+      ],
+      "how": "Ordinary BSC data; BSC address privacy is out of scope."
+    },
+    {
+      "fact": "Opener's ZEC received in total",
+      "visible_to": [
+        "watcher"
+      ],
+      "granted_to": [
+        "auditor"
+      ],
+      "how": "Per-order accounts and masked amounts; order counts and BSC asset totals stay public."
+    },
+    {
+      "fact": "Payer's Zcash wallet linked to the payee's BSC address",
+      "visible_to": [],
+      "how": "The opener learns that an order was paid, not the payer's Zcash address; the public sees timing only. A fresh payee address is recommended."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "kind": "test",
+    "chain": "bsc-testnet",
+    "ref": "research/day1/precompile_check.result.json",
+    "what": "BSC testnet BLAKE2b F precompile (0x09) returns the EIP-152 test vector 5 output (eth_call)",
+    "at": "2026-12-18T07:05:00Z"
+  },
+  {
+    "kind": "proof",
+    "chain": "bsc-testnet",
+    "ref": "research/day1/precompile_check.result.json",
+    "what": "RISC Zero Groth16 verifier 3.0.0 runtime (from Base Sepolia) verifies Seam's real pre-NU8 Zcash-testnet payment seal on BSC testnet nodes via eth_call state override; estimateGas 256,483; tampered journal and image id revert 0x439cc0cd",
+    "at": "2026-12-18T07:05:00Z"
+  },
+  {
+    "kind": "benchmark",
+    "chain": "zcash-testnet",
+    "ref": "research/day1/lwd-height.raw.txt",
+    "what": "Public light wallet servers report branch 42e13092 (NU8) at mainnet height 3,689,025 and testnet height 4,758,203",
+    "at": "2026-12-18T07:40:00Z"
+  },
+  {
+    "kind": "benchmark",
+    "chain": "zcash-testnet",
+    "ref": "research/day1/txversions-testnet-3000.log",
+    "what": "Last 150 Zcash testnet transactions after NU8: 142 v7 (134 identical 6,066-byte, likely one sender) and 8 v6, all branch 0x42E13092; the faucet pays v6",
+    "at": "2026-12-18T08:30:00Z"
+  },
+  {
+    "kind": "benchmark",
+    "chain": "bsc",
+    "ref": "research/data/binance-peg-zec.md",
+    "what": "Binance-Peg ZEC on BSC, 2026-12-07..18: 499,999 public transfers, 138,408 ZEC across 6,778 addresses; 5,671 transfers above $1,000",
+    "at": "2026-12-18T08:00:00Z"
+  },
+  {
+    "kind": "tx",
+    "chain": "zcash-testnet",
+    "ref": "8f71f63e6cb9dcef7d7c93e66d4c192fca2ba3391e2a995daea4ede27bd63a49",
+    "what": "Faucet payment of 0.125 TAZ to our disposable demo receiver (voluntarily disclosed): height 4,758,582, v6, NU8 branch 0x42E13092, Ironwood actions only",
+    "at": "2026-12-18T10:08:00Z"
+  },
+  {
+    "kind": "test",
+    "chain": "zcash-testnet",
+    "ref": "research/day1/scan-receiver.log",
+    "what": "Viewing-key scan of compact blocks finds the Ironwood note: 1 unspent note, 12,500,000 zatoshi",
+    "at": "2026-12-18T10:10:00Z"
+  },
+  {
+    "kind": "test",
+    "chain": "zcash-testnet",
+    "ref": "research/day1/paytest-1.log",
+    "what": "Baseline: unmodified Seam (pre-NU8 crates) cannot pay on NU8 testnet; the server refuses it with 'incorrect consensus branch id'",
+    "at": "2026-12-18T10:12:00Z"
+  },
+  {
+    "kind": "test",
+    "chain": "bsc-testnet",
+    "ref": "docs/verify/CORE-SDK-VERIFY.md",
+    "what": "Foundry contract suite (post-Gate-4/5 hardening): 24/24 local tests PASS (23 ZeckoutOrders unit/fuzz/adversarial/regression tests + 1 invariant suite of 4 invariants across 2,048 randomized calls, 0 reverts) + 4/4 BSC Testnet fork tests = 28/28 total (BLAKE2b 4,398 gas; standalone RISC Zero 3.0.0 Groth16 ZcashPaymentVerifier 237,811 gas on pre-NU8 Seam fixture); 5/5 substantive mutations KILLED (100%); Slither 0 genuine vulnerabilities across 30 contracts / 102 detectors",
+    "at": "2026-12-18T13:05:00Z"
+  },
+  {
+    "kind": "test",
+    "chain": "cross-chain",
+    "ref": "docs/REDTEAM-REPORT.md",
+    "what": "Gate-4 & Gate-5 red-team remediation across @zeckout/sdk (18/18 PASS) & @zeckout/watcher (8/8 PASS), tsc --noEmit 0 errors: mandatory raw-tx binding verification defeating forged {valueZatoshi, memo, receiver43} paired with a real txid + valid Merkle proof (Gate-5 H3), cryptographic Merkle + ZIP 244/248 blockCommitments + receiverCommitment verification (ZK-RT-01), fail-closed A3 gate with diversifier11 & bscOpenFinalized=false (ZK-RT-02), immutable verifiedSnapshot digest & live clock check (ZK-RT-03), atomic watcher state persistence & poll fault isolation (ZK-RT-06), JSON-safe allowlist redaction (ZK-RT-07), strict ZIP 316/321 validation (ZK-RT-09)",
+    "at": "2026-12-18T18:35:00Z"
+  },
+  {
+    "kind": "test",
+    "chain": "web",
+    "ref": "apps/web/src/test/web.test.tsx",
+    "what": "Web app & standalone <zeckout-checkout> Shadow DOM custom element (apps/web): 12/12 Vitest PASS, tsc --noEmit 0 errors, static Vite dist/ + standalone dist/zeckout-element.js built with zero external CDN dependencies; verifies live-clock expiry A19, SIMULATED DEMO RECEIPT labeling, corrected prove(orderId, journal, seal) & ProofWindowOpen UI, lying-merchant A3 hard-lock, visibility.json matrix, and Binance-Peg ZEC 11-day leak charts",
+    "at": "2026-12-18T13:12:00Z"
+  },
+  {
+    "kind": "deploy",
+    "chain": "bsc-testnet",
+    "ref": "0xE13F97DF5Ad1F5E214286595b6F5C6008F8589eF",
+    "what": "Live BSC Testnet (Chain 97) deployment from 0x75E18886E41C186D26588b65d7978Bd718302117: ZeckoutOrders 0xE13F97DF5Ad1F5E214286595b6F5C6008F8589eF (tx 0x6697ac7bb42614d1e985565e06dbd4d741ab540fc7fdc10132018f2d32649ac3), ZcashPaymentVerifier 0x880f00A744724A1D98fE4c767F95fE2709Bb88eA (tx 0x77d618ab87f856a1d6e2d3b098482b9750cd355e337eb430a31e1a6237f5bf71; pins pre-NU8 placeholder imageId 0x783f02ce... while allowlisting NU8 0x42E13092), ZcashMaskedPaymentVerifier 0x59e099aA68dED52b7037D3b283005347c37eB38f (tx 0x738c77c14622d75ba31f7d007a3c6d16c5536abdb86834b8684e80e08f53cac6; pins risc0 3.1.0 imageId 0x482f76d7... against v3.0.0 selector), ZcashHeaderRelay 0x89e3bAEd5F17AFA360D4754a42326B240593bB2c (tx 0x14467a47d2bd41fc11d27a4b34bebb4e8baa2604469b1733570ca1f484cb3750; vendored from Seam main HEAD ce78b77, post-v0.2.0 Unreleased), ZcashEquihash 0x40Fc1cEa4D06CC0a215E4F1BFa8e9dff1D7FE5B6 (tx 0x9e10038ee92a7f108bc9d83279aac775d03ff6b1bbcb54df2858d6df5388c6fb) — all 5/5 verified on Sourcify (exact_match); plus standalone RiscZeroGroth16Verifier v3.0.0 runtime 0xdDa3731b783ff912EBAe09b4De3210Cd6f166974 (tx 0xc97b47a6afa2792015fe1115353bbb9c473ec4d966d528476934c28c1d9dd203, 5,313-byte runtime match, selector 0x73c457ba, retired by 3.1.0 due to soundness fixes, deployed without emergency-stop router). Chain-97 status: OpenerTrusted release is live and active; PayerEnforceable/ProofOnly ZK proof path is Inactive on Chain-97 (pre-NU8 placeholder imageId + standalone v3.0.0 verifier; full PayerEnforceable settlement verified in local Foundry/fork tests; mainnet/production requires Seam NU8 guest imageId + RISC Zero 3.1.0 RiscZeroVerifierRouter with emergency stop)",
+    "at": "2026-12-18T16:23:00Z"
+  },
+  {
+    "kind": "proof",
+    "chain": "bsc-testnet",
+    "ref": "0xdDa3731b783ff912EBAe09b4De3210Cd6f166974",
+    "what": "Live cast call verify(seal, imageId, sha256(journal)) against deployed standalone RiscZeroGroth16Verifier v3.0.0 (0x73c457ba, retired by 3.1.0) on BSC Testnet (Chain 97) accepts Seam's real pre-NU8 Zcash testnet payment Groth16 seal (returns 0x); live Chain-97 NU8 ZK proof path remains Inactive pending Seam NU8 guest imageId + RISC Zero 3.1.0 VerifierRouter with emergency stop",
+    "at": "2026-12-18T16:23:30Z"
+  },
+  {
+    "kind": "tx",
+    "chain": "bsc-testnet",
+    "ref": "0x455339c10e38d6df583d8cfbbef23e6aa6ee8dca36785fa161fa184f10717f82",
+    "what": "Live ZcashHeaderRelay.submitHeader on BSC Testnet (Chain 97, block 149224812, 658,920 gas): verifies real Zcash Testnet block #4,488,000 Equihash (200,9) solution via BLAKE2b precompile (0x09) + PoW difficulty adjustment, advancing bestChainTip 4,487,999 -> 4,488,000 (chainWork 379,195)",
+    "at": "2026-12-18T16:23:45Z"
+  },
+  {
+    "kind": "tx",
+    "chain": "bsc-testnet",
+    "ref": "0x025ca9953786c42d2d1c63e06d45e0dc95bdc1517f0abbe5c918d157ea876d93",
+    "what": "Live ZeckoutOrders.open smoke order on BSC Testnet (Chain 97, block 149224880, 195,933 gas): escrowed 0.0001 tBNB in masked mode (orderId 0x4565345bf101da7a201e3c4db4fca85a773de64c9cc59cb045e61bff3f95cc99, paymentRef 0x21e64dbee802d87f40997b82965f3a69c88350fc415161a84928d9e2ad4b88b2); settled via release (ReceiverReleased). Note: live Chain-97 ZK prove() path is Inactive on Chain-97 pending Seam NU8 guest imageId + RISC Zero 3.1.0 VerifierRouter with emergency stop",
+    "at": "2026-12-18T16:24:10Z"
+  },
+  {
+    "kind": "tx",
+    "chain": "bsc-testnet",
+    "ref": "0xdc8d55ec60a37a3322d123656953952c95c28be324b9d0a4a29aac5b7a18ecb8",
+    "what": "Live ZeckoutOrders.release smoke settlement on BSC Testnet (Chain 97, block 149224889, 54,606 gas): settled orderId 0x4565345bf101da7a201e3c4db4fca85a773de64c9cc59cb045e61bff3f95cc99 from Open to Settled(ReceiverReleased) and delivered 0.0001 tBNB to payee",
+    "at": "2026-12-18T16:24:25Z"
+  }
+]

@@ -1,0 +1,673 @@
+{
+ "fetch": {
+  "fetched_events": 524243,
+  "events_after_cap": 499999,
+  "cap_cut_block_excluded": 137890907
+ },
+ "window": {
+  "first_block": 137890916,
+  "last_block": 140028249,
+  "first_ts_utc": "2026-12-07T04:28:42",
+  "last_ts_utc": "2026-12-18T07:51:18",
+  "blocks": 2137334
+ },
+ "price_usd": 646.44,
+ "transfers": {
+  "count": 499999,
+  "total_volume_zec": 138408.14000820866,
+  "total_volume_usd": 89472558.02690642,
+  "mint_count": 0,
+  "burn_count": 0,
+  "unique_senders": 4817,
+  "unique_receivers": 5622,
+  "unique_addresses": 6778,
+  "unique_tx": 371749
+ },
+ "daily_counts_utc": {
+  "2026-12-07": 71079,
+  "2026-12-08": 49370,
+  "2026-12-09": 54430,
+  "2026-12-10": 55634,
+  "2026-12-11": 42443,
+  "2026-12-12": 21232,
+  "2026-12-13": 17684,
+  "2026-12-14": 46409,
+  "2026-12-15": 43472,
+  "2026-12-16": 46482,
+  "2026-12-17": 42473,
+  "2026-12-18": 9291
+ },
+ "size_dist": {
+  "median_zec": 0.043559999,
+  "p90_zec": 0.2888071904317282,
+  "p99_zec": 1.721008285150632,
+  "max_zec": 5000.0,
+  "median_usd": 28.158925753560002,
+  "p90_usd": 186.69652018268638,
+  "p99_usd": 1112.5285958527747,
+  "count_over_1000_usd": 5671,
+  "count_over_10000_usd": 792,
+  "count_zero_value": 138
+ },
+ "dex_overlap": {
+  "method": "direct Transfer counterparties only (no tx-level router lookup; HyperSync unavailable)",
+  "top_counterparties": [
+   {
+    "addr": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+    "transfers": 137823,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x6701b287c8170d6c290c6f4ef426782bd61ae310",
+    "transfers": 111193,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0xbe549655f038bcafb207901cae79e9a84028e3e7",
+    "transfers": 58318,
+    "is_contract": true,
+    "factory": "0x73dc984d9490286e735548f61dfccec67af82ed9",
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x29be31e7ef434a74d69da1cb6b51ad65c83e9a7b",
+    "transfers": 50648,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x4d1b90273d5b0ea98101154d73a6c7d7a19884db",
+    "transfers": 35699,
+    "is_contract": true,
+    "factory": "0xdb1d10011ad0ff90774d0c6bb92e5c5c8b4461f7",
+    "pancake_pool": false
+   },
+   {
+    "addr": "0xb8b78bdb09aa6e9e65a87d5c36caa263e51fd268",
+    "transfers": 34215,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0xbd0dbc5830d49ee8b3f068bff495e891e015fd7c",
+    "transfers": 34189,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0x9e229b12cc9081d6a510b29ccbd6311743e277ed",
+    "transfers": 31480,
+    "is_contract": false,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x6fae7301f1b7c0ab83d69a855447491f2b585876",
+    "transfers": 28582,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0xbf3693031c272be6d539d79a9715561229a8fba9",
+    "transfers": 25780,
+    "is_contract": true,
+    "factory": "0xdb1d10011ad0ff90774d0c6bb92e5c5c8b4461f7",
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x272405863dd546cccbbbb4ac0fec6bf284f7cddc",
+    "transfers": 24178,
+    "is_contract": true,
+    "factory": "0x73dc984d9490286e735548f61dfccec67af82ed9",
+    "pancake_pool": false
+   },
+   {
+    "addr": "0xb585639ff3d61de1187d960cc18924d033f2768f",
+    "transfers": 19124,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x000000000a01ea06f8b3a01319bbaa2cb2453a3c",
+    "transfers": 18300,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0xe2ce6ab80874fa9fa2aae65d277dd6b8e65c9de0",
+    "transfers": 18082,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x28e2ea090877bf75740558f6bfb36a5ffee9e9df",
+    "transfers": 18061,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x1e0d2191a75d2cd74aeb917459d3f9cd8a9a280c",
+    "transfers": 15386,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x60b97709d633dd4e0f0f44f6102fd50341c0afa6",
+    "transfers": 12933,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x96afaff3bcb6bae929f027a6bcb35ab1337ca34e",
+    "transfers": 12565,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0x1a863449667e082eb818557925344cad6e2eb3b1",
+    "transfers": 10786,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0xfcd267264965410800ebc487c250aff45ce3c42b",
+    "transfers": 9246,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x57fd714755dbe55798501e1b4b2bcc355c06bf6a",
+    "transfers": 9150,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x1125124106fdeb8bbe751c1fbe73424ac060298e",
+    "transfers": 8880,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x57347dcc5c492ece7c337e7aa417c7d282c4f2a6",
+    "transfers": 7946,
+    "is_contract": true,
+    "factory": "0x0bfbcf9fa4f9c56b0f40a671ad40e0805a091865",
+    "pancake_pool": true
+   },
+   {
+    "addr": "0x8a08d98cbb218fceb318ecf3abc1ba43d8a7ab0e",
+    "transfers": 7907,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   },
+   {
+    "addr": "0x1e129f9445aa3f5d481dce61aefcf55d487be958",
+    "transfers": 7223,
+    "is_contract": true,
+    "factory": null,
+    "pancake_pool": false
+   }
+  ],
+  "routers_direct_counterparty_wallets": 12,
+  "verified_pancake_pools_in_top25": [
+   "0x6701b287c8170d6c290c6f4ef426782bd61ae310",
+   "0xb8b78bdb09aa6e9e65a87d5c36caa263e51fd268",
+   "0xbd0dbc5830d49ee8b3f068bff495e891e015fd7c",
+   "0x6fae7301f1b7c0ab83d69a855447491f2b585876",
+   "0x96afaff3bcb6bae929f027a6bcb35ab1337ca34e",
+   "0x57347dcc5c492ece7c337e7aa417c7d282c4f2a6"
+  ],
+  "wallets_trading_with_those_pools": 1811,
+  "share_of_all_addresses": 0.2674246898995865,
+  "note_router_transfers": "Pancake routers move tokens via pairs, so Transfer events rarely have the router as from/to"
+ },
+ "example_anonymized": {
+  "address_anon": "0xcec9...542e",
+  "zec_balance_at_window_start": 5.6117960478234e-05,
+  "zec_balance_at_window_end_rpc": 0.0,
+  "zec_balance_replayed_end": 1.1102230246251565e-15,
+  "zec_transfers_in_window": 53,
+  "in": 31,
+  "out": 22,
+  "distinct_zec_counterparties": 10,
+  "other_token_erc20_transfer_events_in_window": 224,
+  "distinct_other_tokens": 92,
+  "top_other_tokens": [
+   [
+    "0x55d398326f99059ff775485246999027b3197955",
+    70
+   ],
+   [
+    "0x2170ed0880ac9a755fd29b2688956bd959f933f8",
+    18
+   ],
+   [
+    "0x38dd26788cf2d901e3abf04efe3007d459d0fc53",
+    16
+   ],
+   [
+    "0x77cb519d40ce7eae6f613e418fe93ead51a4f697",
+    7
+   ],
+   [
+    "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
+    5
+   ]
+  ],
+  "outgoing_txs_in_window_nonce_delta": 74,
+  "current_bnb_balance": 0.001950213617723572,
+  "balance_history": [
+   [
+    "2026-12-07 04:59",
+    "in",
+    0.153089,
+    0.153145,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-07 17:53",
+    "out",
+    0.1531,
+    4.5e-05,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-08 13:52",
+    "in",
+    1.009044,
+    1.009089,
+    "0x1231...4eae"
+   ],
+   [
+    "2026-12-08 13:56",
+    "in",
+    2.017629,
+    3.026718,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-08 14:02",
+    "in",
+    0.352364,
+    3.379082,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-08 14:04",
+    "out",
+    0.379082,
+    3.0,
+    "0x22bd...2d2d"
+   ],
+   [
+    "2026-12-08 17:07",
+    "out",
+    3.0,
+    0.0,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-08 18:46",
+    "in",
+    9.352839,
+    9.352839,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-09 16:28",
+    "out",
+    0.07,
+    9.282839,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-09 16:32",
+    "out",
+    0.01,
+    9.272839,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-09 18:26",
+    "in",
+    0.009922,
+    9.282761,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-09 18:27",
+    "in",
+    0.070608,
+    9.353369,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-09 18:28",
+    "in",
+    0.059663,
+    9.413032,
+    "0x1231...4eae"
+   ],
+   [
+    "2026-12-10 07:26",
+    "out",
+    1.0,
+    8.413032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-10 15:14",
+    "out",
+    1.0,
+    7.413032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-14 00:40",
+    "out",
+    0.1,
+    7.313032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-14 00:41",
+    "out",
+    0.2,
+    7.113032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-14 00:42",
+    "out",
+    0.11,
+    7.003032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 02:44",
+    "out",
+    0.1,
+    6.903032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 02:47",
+    "out",
+    0.1,
+    6.803032,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:16",
+    "in",
+    0.004774,
+    6.807806,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:18",
+    "in",
+    0.004771,
+    6.812577,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:19",
+    "in",
+    0.004764,
+    6.817341,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:20",
+    "in",
+    0.004766,
+    6.822107,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:24",
+    "in",
+    0.004761,
+    6.826867,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:25",
+    "in",
+    0.05231,
+    6.879177,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:25",
+    "in",
+    0.052389,
+    6.931566,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:26",
+    "in",
+    0.052409,
+    6.983975,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:26",
+    "in",
+    0.033422,
+    7.017397,
+    "0x6701...e310"
+   ],
+   [
+    "2026-12-15 03:26",
+    "in",
+    0.018869,
+    7.036265,
+    "0xbe54...e3e7"
+   ],
+   [
+    "2026-12-15 03:26",
+    "in",
+    0.000155,
+    7.036421,
+    "0x2724...cddc"
+   ],
+   [
+    "2026-12-15 03:27",
+    "in",
+    0.052317,
+    7.088738,
+    "0x1231...4eae"
+   ],
+   [
+    "2026-12-15 03:28",
+    "in",
+    0.01935,
+    7.108088,
+    "0x6701...e310"
+   ],
+   [
+    "2026-12-15 03:28",
+    "in",
+    0.016961,
+    7.125049,
+    "0xbe54...e3e7"
+   ],
+   [
+    "2026-12-15 03:28",
+    "in",
+    0.016059,
+    7.141108,
+    "0x2724...cddc"
+   ],
+   [
+    "2026-12-15 03:31",
+    "in",
+    0.029545,
+    7.170653,
+    "0xbf36...fba9"
+   ],
+   [
+    "2026-12-15 03:31",
+    "in",
+    0.021499,
+    7.192152,
+    "0x96af...a34e"
+   ],
+   [
+    "2026-12-15 03:31",
+    "in",
+    0.001302,
+    7.193455,
+    "0x2724...cddc"
+   ],
+   [
+    "2026-12-15 03:31",
+    "in",
+    0.009531,
+    7.202986,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:47",
+    "in",
+    0.104383,
+    7.307369,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 03:48",
+    "in",
+    0.104062,
+    7.411431,
+    "0x1231...4eae"
+   ],
+   [
+    "2026-12-15 03:49",
+    "in",
+    0.104066,
+    7.515497,
+    "0x1231...4eae"
+   ],
+   [
+    "2026-12-15 04:36",
+    "out",
+    0.1,
+    7.415497,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 04:38",
+    "out",
+    0.01,
+    7.405497,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 04:40",
+    "out",
+    1.851374,
+    5.554123,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-15 04:50",
+    "out",
+    1.5,
+    4.054123,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-17 00:30",
+    "in",
+    5.583364,
+    9.637486,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-17 01:50",
+    "out",
+    1.637486,
+    8.0,
+    "0xc996...9dd7"
+   ],
+   [
+    "2026-12-17 02:01",
+    "out",
+    0.0,
+    8.0,
+    "0xc996...9dd7"
+   ],
+   [
+    "2026-12-17 22:39",
+    "out",
+    2.0,
+    6.0,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-17 22:42",
+    "out",
+    0.23,
+    5.77,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-17 22:51",
+    "out",
+    4.77,
+    1.0,
+    "0xb300...028d"
+   ],
+   [
+    "2026-12-17 22:59",
+    "out",
+    1.0,
+    0.0,
+    "0xb300...028d"
+   ]
+  ]
+ },
+ "holders": {
+  "skipped": true,
+  "reason": "No cheap valid method: reconstructing balances from window Transfer logs misses pre-window balances; BscScan holder page not scraped. Total supply read via totalSupply(): 219,999.9987 ZEC (18 decimals, symbol ZEC)."
+ },
+ "token": {
+  "address": "0x1ba42e5193dfa8b03d15dd1b86a3113bbbef8eeb",
+  "symbol": "ZEC",
+  "decimals": 18,
+  "total_supply_zec": 219999.99867287223,
+  "has_code": true,
+  "routers_verified": {
+   "0x10ED43C718714eb63d5aA57B78B54704E256024E": "PancakeSwap v2 Router (developer.pancakeswap.finance/contracts/v2/addresses, 2026-12-18)",
+   "0x13f4EA83D0bd40E75C8222255bc855a974568Dd4": "PancakeSwap Smart Router BSC (developer.pancakeswap.finance/contracts/v3/addresses, 2026-12-18)"
+  }
+ },
+ "price_source": {
+  "usd": 646.44,
+  "source": "CoinGecko simple/price id=zcash",
+  "snapshot_utc": "2026-12-18T07:12:03Z (last_updated_at=1797577923)"
+ }
+}

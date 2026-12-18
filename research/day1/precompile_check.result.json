@@ -1,0 +1,36 @@
+{
+ "rpc": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
+ "chainId": 97,
+ "block": 149149901,
+ "blake2f_vector5": {
+  "ok": true,
+  "result": "0xba80a53f981c4d0d6a2797b69f12f6e94c212f14685ac4b74b12bb6fdbffa2d17d87c5392aab792dc252d5de4533cc9518d38aa8dbf1925ab92386edd4009923",
+  "error": null
+ },
+ "blake2f_estimateGas": 25571,
+ "groth16_real_seal": {
+  "ok": true,
+  "result": "0x",
+  "error": null
+ },
+ "groth16_estimateGas": {
+  "result": 256483,
+  "error": null
+ },
+ "groth16_tampered_journal_reverts": {
+  "ok": true,
+  "error": {
+   "code": 3,
+   "message": "execution reverted: 0x439cc0cd",
+   "data": "0x439cc0cd"
+  }
+ },
+ "groth16_tampered_imageid_reverts": {
+  "ok": true,
+  "error": {
+   "code": 3,
+   "message": "execution reverted: 0x439cc0cd",
+   "data": "0x439cc0cd"
+  }
+ }
+}
